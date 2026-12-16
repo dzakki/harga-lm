@@ -1,15 +1,15 @@
 {
   "galeri_24": {
-      "0.5": {"harga_dasar":"1.241.000","harga_final":"1.241.000","harga_buyback":"1.112.000"},
-      "1": {"harga_dasar":"2.366.000","harga_final":"2.366.000","harga_buyback":"2.228.000"},
-      "2": {"harga_dasar":"4.673.000","harga_final":"4.673.000","harga_buyback":"4.448.000"},
-      "5": {"harga_dasar":"11.598.000","harga_final":"11.598.000","harga_buyback":"11.120.000"},
-      "10": {"harga_dasar":"23.133.000","harga_final":"23.133.000","harga_buyback":"22.241.000"},
-      "25": {"harga_dasar":"57.521.000","harga_final":"57.521.000","harga_buyback":"55.329.000"},
-      "50": {"harga_dasar":"114.951.000","harga_final":"114.951.000","harga_buyback":"110.659.000"},
-      "100": {"harga_dasar":"229.789.000","harga_final":"229.789.000","harga_buyback":"221.319.000"},
-      "250": {"harga_dasar":"573.060.000","harga_final":"573.060.000","harga_buyback":"550.560.000"},
-      "500": {"harga_dasar":"1.146.119.000","harga_final":"1.146.119.000","harga_buyback":"1.101.120.000"},
-      "1000": {"harga_dasar":"2.292.237.000","harga_final":"2.292.237.000","harga_buyback":"2.202.241.000"}
+      "0.5": {"harga_dasar":"1.224.000","harga_final":"1.224.000","harga_buyback":"1.097.000"},
+      "1": {"harga_dasar":"2.335.000","harga_final":"2.335.000","harga_buyback":"2.199.000"},
+      "2": {"harga_dasar":"4.614.000","harga_final":"4.614.000","harga_buyback":"4.390.000"},
+      "5": {"harga_dasar":"11.449.000","harga_final":"11.449.000","harga_buyback":"10.976.000"},
+      "10": {"harga_dasar":"22.837.000","harga_final":"22.837.000","harga_buyback":"21.953.000"},
+      "25": {"harga_dasar":"56.786.000","harga_final":"56.786.000","harga_buyback":"54.613.000"},
+      "50": {"harga_dasar":"113.482.000","harga_final":"113.482.000","harga_buyback":"109.227.000"},
+      "100": {"harga_dasar":"226.851.000","harga_final":"226.851.000","harga_buyback":"218.455.000"},
+      "250": {"harga_dasar":"565.733.000","harga_final":"565.733.000","harga_buyback":"543.435.000"},
+      "500": {"harga_dasar":"1.131.465.000","harga_final":"1.131.465.000","harga_buyback":"1.086.870.000"},
+      "1000": {"harga_dasar":"2.262.930.000","harga_final":"2.262.930.000","harga_buyback":"2.173.741.000"}
   }
 }
