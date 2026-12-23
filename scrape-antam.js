@@ -21,7 +21,7 @@ async function dismissOkDialogs(page) {
 }
 
 async function selectDenpasar(page) {
-  await page.goto(PRICE_URL, { waitUntil: 'networkidle2', timeout: 180000 });
+  const response = await page.goto(PRICE_URL, { waitUntil: 'networkidle2', timeout: 180000 });
   await sleep(2000);
   await dismissOkDialogs(page);
   await sleep(1000);
@@ -34,7 +34,12 @@ async function selectDenpasar(page) {
     if (el) el.click();
     return !!el;
   });
-  if (!opened) throw new Error('Location picker not found');
+  if (!opened) {
+    // Say what was actually served: a block page and a site redesign need different fixes.
+    const title = await page.title();
+    const body = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 200));
+    throw new Error(`Location picker not found (HTTP ${response?.status()}, title "${title}", body "${body}")`);
+  }
 
   const radio = `input[type=radio][value="${DENPASAR_BRANCH_CODE}"]`;
   await page.waitForSelector(radio, { timeout: 30000 });
@@ -149,7 +154,7 @@ function toJson(data) {
 }
 
 async function main() {
-  // logammulia.com's Cloudflare protection occasionally blocks a request mid-flow;
+  // logammulia.com's bot protection (Akamai) occasionally blocks a request mid-flow;
   // retrying the whole scrape with a fresh browser/session has been enough to clear it.
   const maxAttempts = 3;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {

@@ -46,6 +46,8 @@
       font-weight: 600;
     }
 
+    .source-updated { float: right; font-size: 0.75rem; font-weight: 400; line-height: 1.5rem; }
+
     .category-block { border-top: 1px solid #f0f0f0; }
     .category-block:first-child { border-top: none; }
 
@@ -143,14 +145,14 @@
       </div>`;
   }
 
-  function renderSource(label, data) {
+  function renderSource(label, data, updated) {
     const categories = Object.entries(data)
       .map(([cat, items]) => renderCategory(cat, items))
       .join('');
 
     return `
       <div class="source-card">
-        <div class="source-header">${label}</div>
+        <div class="source-header">${label}${updated ? `<span class="source-updated">Diperbarui: ${updated}</span>` : ''}</div>
         ${categories}
       </div>`;
   }
@@ -158,11 +160,13 @@
   async function loadAll() {
     const main = document.getElementById('main');
     const lastRunEl = document.getElementById('last-run');
+    let updatedAt = {};
 
     try {
       const res = await fetch('last-run.json');
       if (res.ok) {
-        const { last_run } = await res.json();
+        const { last_run, sources } = await res.json();
+        updatedAt = sources || {};
         lastRunEl.textContent = 'Diperbarui: ' + last_run;
       }
     } catch (_) {}
@@ -173,7 +177,7 @@
           const res = await fetch(file);
           if (!res.ok) throw new Error(res.status);
           const data = await res.json();
-          return renderSource(label, data);
+          return renderSource(label, data, updatedAt[file]);
         } catch (e) {
           return `<div class="source-card">
             <div class="source-header">${label}</div>
